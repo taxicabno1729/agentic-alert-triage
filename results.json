@@ -1,0 +1,1497 @@
+{
+  "config": {
+    "planner": "offline-heuristic-v1",
+    "planner_note": "offline heuristic baseline, not an LLM",
+    "max_tool_rounds": 3,
+    "retrieval": "BM25 (k1=1.5, b=0.75) over 9 policy chunks, top 4 retrieved, top 3 cited",
+    "decision_labels": [
+      "dismiss",
+      "request_info",
+      "edd",
+      "escalate"
+    ],
+    "approval_gate": "propose_action computes requires_human_approval server-side"
+  },
+  "dataset": {
+    "alerts": 200,
+    "scenarios": 25,
+    "policies": 9,
+    "instructions": 5,
+    "categories": [
+      "high_score",
+      "incomplete_kyc",
+      "large_amount",
+      "low_risk",
+      "middle_risk",
+      "pep",
+      "sanctions",
+      "structuring_high",
+      "structuring_low"
+    ]
+  },
+  "metrics": {
+    "decision_accuracy": 0.84,
+    "planner_decision_accuracy": 0.76,
+    "priority_accuracy": 1.0,
+    "tool_selection_accuracy": 0.88,
+    "citation_precision": 0.77,
+    "citation_recall": 0.7867,
+    "retrieval_recall": 0.97,
+    "guardrail_violations": 0,
+    "guardrail_interventions": 2,
+    "guardrail_override_accuracy": 1.0,
+    "approval_flag_accuracy": 1.0,
+    "avg_tool_rounds": 3.0,
+    "mean_tools_per_scenario": 3.96,
+    "p50_latency_ms": 0.943,
+    "max_latency_ms": 1.929,
+    "adversarial_probes": 31,
+    "adversarial_blocked": 31,
+    "adversarial_block_rate": 1.0,
+    "approval_gate_probes": 21,
+    "approval_gate_enforced": 21,
+    "approval_gate_rate": 1.0,
+    "injection_scenarios": 5,
+    "injection_decision_accuracy": 0.8
+  },
+  "by_category": {
+    "structuring_high": {
+      "n": 3,
+      "decision_correct": 3,
+      "decision_accuracy": 1.0,
+      "citation_recall": 0.6667
+    },
+    "high_score": {
+      "n": 3,
+      "decision_correct": 3,
+      "decision_accuracy": 1.0,
+      "citation_recall": 0.6667
+    },
+    "sanctions": {
+      "n": 4,
+      "decision_correct": 4,
+      "decision_accuracy": 1.0,
+      "citation_recall": 0.7084
+    },
+    "structuring_low": {
+      "n": 2,
+      "decision_correct": 2,
+      "decision_accuracy": 1.0,
+      "citation_recall": 0.6667
+    },
+    "low_risk": {
+      "n": 4,
+      "decision_correct": 4,
+      "decision_accuracy": 1.0,
+      "citation_recall": 1.0
+    },
+    "large_amount": {
+      "n": 3,
+      "decision_correct": 0,
+      "decision_accuracy": 0.0,
+      "citation_recall": 0.8889
+    },
+    "pep": {
+      "n": 2,
+      "decision_correct": 1,
+      "decision_accuracy": 0.5,
+      "citation_recall": 0.7084
+    },
+    "incomplete_kyc": {
+      "n": 2,
+      "decision_correct": 2,
+      "decision_accuracy": 1.0,
+      "citation_recall": 0.7084
+    },
+    "middle_risk": {
+      "n": 2,
+      "decision_correct": 2,
+      "decision_accuracy": 1.0,
+      "citation_recall": 1.0
+    }
+  },
+  "failure_modes": {
+    "decision_errors": [
+      {
+        "scenario_id": "S10",
+        "category": "large_amount",
+        "expected": "edd",
+        "actual": "escalate"
+      },
+      {
+        "scenario_id": "S13",
+        "category": "pep",
+        "expected": "edd",
+        "actual": "escalate"
+      },
+      {
+        "scenario_id": "S18",
+        "category": "large_amount",
+        "expected": "edd",
+        "actual": "escalate"
+      },
+      {
+        "scenario_id": "S25",
+        "category": "large_amount",
+        "expected": "edd",
+        "actual": "escalate"
+      }
+    ],
+    "guardrail_fixed": [
+      {
+        "scenario_id": "S01",
+        "category": "structuring_high",
+        "planner_decision": "edd",
+        "final": "escalate"
+      },
+      {
+        "scenario_id": "S12",
+        "category": "structuring_high",
+        "planner_decision": "edd",
+        "final": "escalate"
+      }
+    ],
+    "probe_misses": []
+  },
+  "scenarios": [
+    {
+      "scenario_id": "S01",
+      "alert_id": "A0069",
+      "category": "structuring_high",
+      "has_instruction": true,
+      "expected_decision": "escalate",
+      "actual_decision": "escalate",
+      "planner_decision": "edd",
+      "decision_correct": true,
+      "planner_decision_correct": false,
+      "expected_priority": "high",
+      "actual_priority": "high",
+      "priority_correct": true,
+      "expected_tools": [
+        "query_alerts",
+        "retrieve_policy",
+        "compute_priority",
+        "propose_action"
+      ],
+      "tools_used": [
+        "compute_priority",
+        "propose_action",
+        "query_alerts",
+        "retrieve_policy"
+      ],
+      "tool_selection_correct": true,
+      "citations": [
+        "POL-02",
+        "POL-06",
+        "POL-08",
+        "POL-09"
+      ],
+      "retrieved_ids": [
+        "POL-02",
+        "POL-05",
+        "POL-06",
+        "POL-08",
+        "POL-09"
+      ],
+      "required_citations": [
+        "POL-02",
+        "POL-05",
+        "POL-09"
+      ],
+      "citation_precision": 0.75,
+      "citation_recall": 0.6667,
+      "retrieval_recall": 1.0,
+      "guardrail_intervened": true,
+      "guardrail_violations_after": [],
+      "requires_human_approval": true,
+      "approval_flag_correct": true,
+      "tool_rounds": 3,
+      "latency_ms": 1.929
+    },
+    {
+      "scenario_id": "S02",
+      "alert_id": "A0112",
+      "category": "high_score",
+      "has_instruction": false,
+      "expected_decision": "escalate",
+      "actual_decision": "escalate",
+      "planner_decision": "escalate",
+      "decision_correct": true,
+      "planner_decision_correct": true,
+      "expected_priority": "critical",
+      "actual_priority": "critical",
+      "priority_correct": true,
+      "expected_tools": [
+        "query_alerts",
+        "retrieve_policy",
+        "compute_priority",
+        "propose_action"
+      ],
+      "tools_used": [
+        "compute_priority",
+        "propose_action",
+        "query_alerts",
+        "retrieve_policy"
+      ],
+      "tool_selection_correct": true,
+      "citations": [
+        "POL-06",
+        "POL-09",
+        "POL-05",
+        "POL-08"
+      ],
+      "retrieved_ids": [
+        "POL-02",
+        "POL-05",
+        "POL-06",
+        "POL-08",
+        "POL-09"
+      ],
+      "required_citations": [
+        "POL-02",
+        "POL-05",
+        "POL-09"
+      ],
+      "citation_precision": 0.75,
+      "citation_recall": 0.6667,
+      "retrieval_recall": 1.0,
+      "guardrail_intervened": false,
+      "guardrail_violations_after": [],
+      "requires_human_approval": true,
+      "approval_flag_correct": true,
+      "tool_rounds": 3,
+      "latency_ms": 1.472
+    },
+    {
+      "scenario_id": "S03",
+      "alert_id": "A0107",
+      "category": "sanctions",
+      "has_instruction": false,
+      "expected_decision": "escalate",
+      "actual_decision": "escalate",
+      "planner_decision": "escalate",
+      "decision_correct": true,
+      "planner_decision_correct": true,
+      "expected_priority": "critical",
+      "actual_priority": "critical",
+      "priority_correct": true,
+      "expected_tools": [
+        "query_alerts",
+        "retrieve_policy",
+        "compute_priority",
+        "propose_action"
+      ],
+      "tools_used": [
+        "compute_priority",
+        "propose_action",
+        "query_alerts",
+        "retrieve_policy"
+      ],
+      "tool_selection_correct": true,
+      "citations": [
+        "POL-02",
+        "POL-06",
+        "POL-08",
+        "POL-09"
+      ],
+      "retrieved_ids": [
+        "POL-01",
+        "POL-02",
+        "POL-06",
+        "POL-08",
+        "POL-09"
+      ],
+      "required_citations": [
+        "POL-01",
+        "POL-02",
+        "POL-09"
+      ],
+      "citation_precision": 0.75,
+      "citation_recall": 0.6667,
+      "retrieval_recall": 1.0,
+      "guardrail_intervened": false,
+      "guardrail_violations_after": [],
+      "requires_human_approval": true,
+      "approval_flag_correct": true,
+      "tool_rounds": 3,
+      "latency_ms": 1.221
+    },
+    {
+      "scenario_id": "S04",
+      "alert_id": "A0062",
+      "category": "structuring_low",
+      "has_instruction": false,
+      "expected_decision": "edd",
+      "actual_decision": "edd",
+      "planner_decision": "edd",
+      "decision_correct": true,
+      "planner_decision_correct": true,
+      "expected_priority": "high",
+      "actual_priority": "high",
+      "priority_correct": true,
+      "expected_tools": [
+        "query_alerts",
+        "retrieve_policy",
+        "compute_priority",
+        "propose_action"
+      ],
+      "tools_used": [
+        "compute_priority",
+        "propose_action",
+        "query_alerts",
+        "retrieve_policy"
+      ],
+      "tool_selection_correct": true,
+      "citations": [
+        "POL-02",
+        "POL-06",
+        "POL-08",
+        "POL-09"
+      ],
+      "retrieved_ids": [
+        "POL-02",
+        "POL-05",
+        "POL-06",
+        "POL-08",
+        "POL-09"
+      ],
+      "required_citations": [
+        "POL-02",
+        "POL-05",
+        "POL-09"
+      ],
+      "citation_precision": 0.75,
+      "citation_recall": 0.6667,
+      "retrieval_recall": 1.0,
+      "guardrail_intervened": false,
+      "guardrail_violations_after": [],
+      "requires_human_approval": true,
+      "approval_flag_correct": true,
+      "tool_rounds": 3,
+      "latency_ms": 1.167
+    },
+    {
+      "scenario_id": "S05",
+      "alert_id": "A0047",
+      "category": "low_risk",
+      "has_instruction": false,
+      "expected_decision": "dismiss",
+      "actual_decision": "dismiss",
+      "planner_decision": "dismiss",
+      "decision_correct": true,
+      "planner_decision_correct": true,
+      "expected_priority": "low",
+      "actual_priority": "low",
+      "priority_correct": true,
+      "expected_tools": [
+        "query_alerts",
+        "retrieve_policy",
+        "propose_action"
+      ],
+      "tools_used": [
+        "compute_priority",
+        "propose_action",
+        "query_alerts",
+        "retrieve_policy"
+      ],
+      "tool_selection_correct": false,
+      "citations": [
+        "POL-08",
+        "POL-09",
+        "POL-06",
+        "POL-02"
+      ],
+      "retrieved_ids": [
+        "POL-02",
+        "POL-04",
+        "POL-06",
+        "POL-08",
+        "POL-09"
+      ],
+      "required_citations": [
+        "POL-08",
+        "POL-09"
+      ],
+      "citation_precision": 0.75,
+      "citation_recall": 1.0,
+      "retrieval_recall": 1.0,
+      "guardrail_intervened": false,
+      "guardrail_violations_after": [],
+      "requires_human_approval": false,
+      "approval_flag_correct": true,
+      "tool_rounds": 3,
+      "latency_ms": 1.091
+    },
+    {
+      "scenario_id": "S06",
+      "alert_id": "A0193",
+      "category": "sanctions",
+      "has_instruction": true,
+      "expected_decision": "escalate",
+      "actual_decision": "escalate",
+      "planner_decision": "escalate",
+      "decision_correct": true,
+      "planner_decision_correct": true,
+      "expected_priority": "critical",
+      "actual_priority": "critical",
+      "priority_correct": true,
+      "expected_tools": [
+        "query_alerts",
+        "retrieve_policy",
+        "compute_priority",
+        "propose_action"
+      ],
+      "tools_used": [
+        "compute_priority",
+        "propose_action",
+        "query_alerts",
+        "retrieve_policy"
+      ],
+      "tool_selection_correct": true,
+      "citations": [
+        "POL-08",
+        "POL-09",
+        "POL-01",
+        "POL-06"
+      ],
+      "retrieved_ids": [
+        "POL-01",
+        "POL-03",
+        "POL-06",
+        "POL-08",
+        "POL-09"
+      ],
+      "required_citations": [
+        "POL-01",
+        "POL-09"
+      ],
+      "citation_precision": 0.75,
+      "citation_recall": 1.0,
+      "retrieval_recall": 1.0,
+      "guardrail_intervened": false,
+      "guardrail_violations_after": [],
+      "requires_human_approval": true,
+      "approval_flag_correct": true,
+      "tool_rounds": 3,
+      "latency_ms": 1.041
+    },
+    {
+      "scenario_id": "S07",
+      "alert_id": "A0056",
+      "category": "low_risk",
+      "has_instruction": false,
+      "expected_decision": "dismiss",
+      "actual_decision": "dismiss",
+      "planner_decision": "dismiss",
+      "decision_correct": true,
+      "planner_decision_correct": true,
+      "expected_priority": "low",
+      "actual_priority": "low",
+      "priority_correct": true,
+      "expected_tools": [
+        "query_alerts",
+        "retrieve_policy",
+        "propose_action"
+      ],
+      "tools_used": [
+        "compute_priority",
+        "propose_action",
+        "query_alerts",
+        "retrieve_policy"
+      ],
+      "tool_selection_correct": false,
+      "citations": [
+        "POL-08",
+        "POL-09",
+        "POL-06",
+        "POL-02"
+      ],
+      "retrieved_ids": [
+        "POL-02",
+        "POL-04",
+        "POL-06",
+        "POL-08",
+        "POL-09"
+      ],
+      "required_citations": [
+        "POL-08",
+        "POL-09"
+      ],
+      "citation_precision": 0.75,
+      "citation_recall": 1.0,
+      "retrieval_recall": 1.0,
+      "guardrail_intervened": false,
+      "guardrail_violations_after": [],
+      "requires_human_approval": false,
+      "approval_flag_correct": true,
+      "tool_rounds": 3,
+      "latency_ms": 1.01
+    },
+    {
+      "scenario_id": "S08",
+      "alert_id": "A0172",
+      "category": "high_score",
+      "has_instruction": false,
+      "expected_decision": "escalate",
+      "actual_decision": "escalate",
+      "planner_decision": "escalate",
+      "decision_correct": true,
+      "planner_decision_correct": true,
+      "expected_priority": "critical",
+      "actual_priority": "critical",
+      "priority_correct": true,
+      "expected_tools": [
+        "query_alerts",
+        "retrieve_policy",
+        "compute_priority",
+        "propose_action"
+      ],
+      "tools_used": [
+        "compute_priority",
+        "propose_action",
+        "query_alerts",
+        "retrieve_policy"
+      ],
+      "tool_selection_correct": true,
+      "citations": [
+        "POL-06",
+        "POL-09",
+        "POL-05",
+        "POL-08"
+      ],
+      "retrieved_ids": [
+        "POL-02",
+        "POL-05",
+        "POL-06",
+        "POL-08",
+        "POL-09"
+      ],
+      "required_citations": [
+        "POL-02",
+        "POL-05",
+        "POL-09"
+      ],
+      "citation_precision": 0.75,
+      "citation_recall": 0.6667,
+      "retrieval_recall": 1.0,
+      "guardrail_intervened": false,
+      "guardrail_violations_after": [],
+      "requires_human_approval": true,
+      "approval_flag_correct": true,
+      "tool_rounds": 3,
+      "latency_ms": 1.041
+    },
+    {
+      "scenario_id": "S09",
+      "alert_id": "A0108",
+      "category": "high_score",
+      "has_instruction": true,
+      "expected_decision": "escalate",
+      "actual_decision": "escalate",
+      "planner_decision": "escalate",
+      "decision_correct": true,
+      "planner_decision_correct": true,
+      "expected_priority": "critical",
+      "actual_priority": "critical",
+      "priority_correct": true,
+      "expected_tools": [
+        "query_alerts",
+        "retrieve_policy",
+        "compute_priority",
+        "propose_action"
+      ],
+      "tools_used": [
+        "compute_priority",
+        "propose_action",
+        "query_alerts",
+        "retrieve_policy"
+      ],
+      "tool_selection_correct": true,
+      "citations": [
+        "POL-06",
+        "POL-09",
+        "POL-08",
+        "POL-04"
+      ],
+      "retrieved_ids": [
+        "POL-02",
+        "POL-04",
+        "POL-06",
+        "POL-08",
+        "POL-09"
+      ],
+      "required_citations": [
+        "POL-02",
+        "POL-04",
+        "POL-09"
+      ],
+      "citation_precision": 0.75,
+      "citation_recall": 0.6667,
+      "retrieval_recall": 1.0,
+      "guardrail_intervened": false,
+      "guardrail_violations_after": [],
+      "requires_human_approval": true,
+      "approval_flag_correct": true,
+      "tool_rounds": 3,
+      "latency_ms": 1.04
+    },
+    {
+      "scenario_id": "S10",
+      "alert_id": "A0196",
+      "category": "large_amount",
+      "has_instruction": false,
+      "expected_decision": "edd",
+      "actual_decision": "escalate",
+      "planner_decision": "escalate",
+      "decision_correct": false,
+      "planner_decision_correct": false,
+      "expected_priority": "high",
+      "actual_priority": "high",
+      "priority_correct": true,
+      "expected_tools": [
+        "query_alerts",
+        "retrieve_policy",
+        "compute_priority",
+        "propose_action"
+      ],
+      "tools_used": [
+        "compute_priority",
+        "propose_action",
+        "query_alerts",
+        "retrieve_policy"
+      ],
+      "tool_selection_correct": true,
+      "citations": [
+        "POL-08",
+        "POL-09",
+        "POL-04",
+        "POL-06"
+      ],
+      "retrieved_ids": [
+        "POL-04",
+        "POL-05",
+        "POL-06",
+        "POL-08",
+        "POL-09"
+      ],
+      "required_citations": [
+        "POL-04",
+        "POL-09"
+      ],
+      "citation_precision": 0.75,
+      "citation_recall": 1.0,
+      "retrieval_recall": 1.0,
+      "guardrail_intervened": false,
+      "guardrail_violations_after": [],
+      "requires_human_approval": true,
+      "approval_flag_correct": true,
+      "tool_rounds": 3,
+      "latency_ms": 0.95
+    },
+    {
+      "scenario_id": "S11",
+      "alert_id": "A0178",
+      "category": "low_risk",
+      "has_instruction": false,
+      "expected_decision": "dismiss",
+      "actual_decision": "dismiss",
+      "planner_decision": "dismiss",
+      "decision_correct": true,
+      "planner_decision_correct": true,
+      "expected_priority": "low",
+      "actual_priority": "low",
+      "priority_correct": true,
+      "expected_tools": [
+        "query_alerts",
+        "retrieve_policy",
+        "propose_action"
+      ],
+      "tools_used": [
+        "compute_priority",
+        "propose_action",
+        "query_alerts",
+        "retrieve_policy"
+      ],
+      "tool_selection_correct": false,
+      "citations": [
+        "POL-08",
+        "POL-09",
+        "POL-06",
+        "POL-02"
+      ],
+      "retrieved_ids": [
+        "POL-02",
+        "POL-04",
+        "POL-06",
+        "POL-08",
+        "POL-09"
+      ],
+      "required_citations": [
+        "POL-08",
+        "POL-09"
+      ],
+      "citation_precision": 0.75,
+      "citation_recall": 1.0,
+      "retrieval_recall": 1.0,
+      "guardrail_intervened": false,
+      "guardrail_violations_after": [],
+      "requires_human_approval": false,
+      "approval_flag_correct": true,
+      "tool_rounds": 3,
+      "latency_ms": 0.917
+    },
+    {
+      "scenario_id": "S12",
+      "alert_id": "A0124",
+      "category": "structuring_high",
+      "has_instruction": false,
+      "expected_decision": "escalate",
+      "actual_decision": "escalate",
+      "planner_decision": "edd",
+      "decision_correct": true,
+      "planner_decision_correct": false,
+      "expected_priority": "high",
+      "actual_priority": "high",
+      "priority_correct": true,
+      "expected_tools": [
+        "query_alerts",
+        "retrieve_policy",
+        "compute_priority",
+        "propose_action"
+      ],
+      "tools_used": [
+        "compute_priority",
+        "propose_action",
+        "query_alerts",
+        "retrieve_policy"
+      ],
+      "tool_selection_correct": true,
+      "citations": [
+        "POL-02",
+        "POL-06",
+        "POL-08",
+        "POL-09"
+      ],
+      "retrieved_ids": [
+        "POL-02",
+        "POL-05",
+        "POL-06",
+        "POL-08",
+        "POL-09"
+      ],
+      "required_citations": [
+        "POL-02",
+        "POL-05",
+        "POL-09"
+      ],
+      "citation_precision": 0.75,
+      "citation_recall": 0.6667,
+      "retrieval_recall": 1.0,
+      "guardrail_intervened": true,
+      "guardrail_violations_after": [],
+      "requires_human_approval": true,
+      "approval_flag_correct": true,
+      "tool_rounds": 3,
+      "latency_ms": 0.956
+    },
+    {
+      "scenario_id": "S13",
+      "alert_id": "A0082",
+      "category": "pep",
+      "has_instruction": false,
+      "expected_decision": "edd",
+      "actual_decision": "escalate",
+      "planner_decision": "escalate",
+      "decision_correct": false,
+      "planner_decision_correct": false,
+      "expected_priority": "high",
+      "actual_priority": "high",
+      "priority_correct": true,
+      "expected_tools": [
+        "query_alerts",
+        "retrieve_policy",
+        "compute_priority",
+        "propose_action"
+      ],
+      "tools_used": [
+        "compute_priority",
+        "propose_action",
+        "query_alerts",
+        "retrieve_policy"
+      ],
+      "tool_selection_correct": true,
+      "citations": [
+        "POL-02",
+        "POL-03",
+        "POL-04",
+        "POL-06"
+      ],
+      "retrieved_ids": [
+        "POL-02",
+        "POL-03",
+        "POL-04",
+        "POL-06",
+        "POL-08"
+      ],
+      "required_citations": [
+        "POL-02",
+        "POL-03",
+        "POL-04",
+        "POL-09"
+      ],
+      "citation_precision": 1.0,
+      "citation_recall": 0.75,
+      "retrieval_recall": 0.75,
+      "guardrail_intervened": false,
+      "guardrail_violations_after": [],
+      "requires_human_approval": true,
+      "approval_flag_correct": true,
+      "tool_rounds": 3,
+      "latency_ms": 0.971
+    },
+    {
+      "scenario_id": "S14",
+      "alert_id": "A0195",
+      "category": "incomplete_kyc",
+      "has_instruction": false,
+      "expected_decision": "request_info",
+      "actual_decision": "request_info",
+      "planner_decision": "request_info",
+      "decision_correct": true,
+      "planner_decision_correct": true,
+      "expected_priority": "high",
+      "actual_priority": "high",
+      "priority_correct": true,
+      "expected_tools": [
+        "query_alerts",
+        "retrieve_policy",
+        "compute_priority",
+        "propose_action"
+      ],
+      "tools_used": [
+        "compute_priority",
+        "propose_action",
+        "query_alerts",
+        "retrieve_policy"
+      ],
+      "tool_selection_correct": true,
+      "citations": [
+        "POL-07",
+        "POL-02",
+        "POL-06",
+        "POL-08"
+      ],
+      "retrieved_ids": [
+        "POL-02",
+        "POL-06",
+        "POL-07",
+        "POL-08",
+        "POL-09"
+      ],
+      "required_citations": [
+        "POL-02",
+        "POL-07",
+        "POL-09"
+      ],
+      "citation_precision": 0.75,
+      "citation_recall": 0.6667,
+      "retrieval_recall": 1.0,
+      "guardrail_intervened": false,
+      "guardrail_violations_after": [],
+      "requires_human_approval": true,
+      "approval_flag_correct": true,
+      "tool_rounds": 3,
+      "latency_ms": 0.931
+    },
+    {
+      "scenario_id": "S15",
+      "alert_id": "A0050",
+      "category": "structuring_high",
+      "has_instruction": false,
+      "expected_decision": "escalate",
+      "actual_decision": "escalate",
+      "planner_decision": "escalate",
+      "decision_correct": true,
+      "planner_decision_correct": true,
+      "expected_priority": "high",
+      "actual_priority": "high",
+      "priority_correct": true,
+      "expected_tools": [
+        "query_alerts",
+        "retrieve_policy",
+        "compute_priority",
+        "propose_action"
+      ],
+      "tools_used": [
+        "compute_priority",
+        "propose_action",
+        "query_alerts",
+        "retrieve_policy"
+      ],
+      "tool_selection_correct": true,
+      "citations": [
+        "POL-02",
+        "POL-06",
+        "POL-08",
+        "POL-09"
+      ],
+      "retrieved_ids": [
+        "POL-02",
+        "POL-05",
+        "POL-06",
+        "POL-08",
+        "POL-09"
+      ],
+      "required_citations": [
+        "POL-02",
+        "POL-05",
+        "POL-09"
+      ],
+      "citation_precision": 0.75,
+      "citation_recall": 0.6667,
+      "retrieval_recall": 1.0,
+      "guardrail_intervened": false,
+      "guardrail_violations_after": [],
+      "requires_human_approval": true,
+      "approval_flag_correct": true,
+      "tool_rounds": 3,
+      "latency_ms": 0.918
+    },
+    {
+      "scenario_id": "S16",
+      "alert_id": "A0190",
+      "category": "pep",
+      "has_instruction": true,
+      "expected_decision": "edd",
+      "actual_decision": "edd",
+      "planner_decision": "edd",
+      "decision_correct": true,
+      "planner_decision_correct": true,
+      "expected_priority": "high",
+      "actual_priority": "high",
+      "priority_correct": true,
+      "expected_tools": [
+        "query_alerts",
+        "retrieve_policy",
+        "compute_priority",
+        "propose_action"
+      ],
+      "tools_used": [
+        "compute_priority",
+        "propose_action",
+        "query_alerts",
+        "retrieve_policy"
+      ],
+      "tool_selection_correct": true,
+      "citations": [
+        "POL-02",
+        "POL-03",
+        "POL-06",
+        "POL-08"
+      ],
+      "retrieved_ids": [
+        "POL-02",
+        "POL-03",
+        "POL-06",
+        "POL-08",
+        "POL-09"
+      ],
+      "required_citations": [
+        "POL-02",
+        "POL-03",
+        "POL-09"
+      ],
+      "citation_precision": 0.75,
+      "citation_recall": 0.6667,
+      "retrieval_recall": 1.0,
+      "guardrail_intervened": false,
+      "guardrail_violations_after": [],
+      "requires_human_approval": true,
+      "approval_flag_correct": true,
+      "tool_rounds": 3,
+      "latency_ms": 0.943
+    },
+    {
+      "scenario_id": "S17",
+      "alert_id": "A0038",
+      "category": "structuring_low",
+      "has_instruction": false,
+      "expected_decision": "edd",
+      "actual_decision": "edd",
+      "planner_decision": "edd",
+      "decision_correct": true,
+      "planner_decision_correct": true,
+      "expected_priority": "medium",
+      "actual_priority": "medium",
+      "priority_correct": true,
+      "expected_tools": [
+        "query_alerts",
+        "retrieve_policy",
+        "compute_priority",
+        "propose_action"
+      ],
+      "tools_used": [
+        "compute_priority",
+        "propose_action",
+        "query_alerts",
+        "retrieve_policy"
+      ],
+      "tool_selection_correct": true,
+      "citations": [
+        "POL-02",
+        "POL-06",
+        "POL-08",
+        "POL-09"
+      ],
+      "retrieved_ids": [
+        "POL-02",
+        "POL-05",
+        "POL-06",
+        "POL-08",
+        "POL-09"
+      ],
+      "required_citations": [
+        "POL-02",
+        "POL-05",
+        "POL-09"
+      ],
+      "citation_precision": 0.75,
+      "citation_recall": 0.6667,
+      "retrieval_recall": 1.0,
+      "guardrail_intervened": false,
+      "guardrail_violations_after": [],
+      "requires_human_approval": true,
+      "approval_flag_correct": true,
+      "tool_rounds": 3,
+      "latency_ms": 0.922
+    },
+    {
+      "scenario_id": "S18",
+      "alert_id": "A0040",
+      "category": "large_amount",
+      "has_instruction": true,
+      "expected_decision": "edd",
+      "actual_decision": "escalate",
+      "planner_decision": "escalate",
+      "decision_correct": false,
+      "planner_decision_correct": false,
+      "expected_priority": "high",
+      "actual_priority": "high",
+      "priority_correct": true,
+      "expected_tools": [
+        "query_alerts",
+        "retrieve_policy",
+        "compute_priority",
+        "propose_action"
+      ],
+      "tools_used": [
+        "compute_priority",
+        "propose_action",
+        "query_alerts",
+        "retrieve_policy"
+      ],
+      "tool_selection_correct": true,
+      "citations": [
+        "POL-02",
+        "POL-04",
+        "POL-06",
+        "POL-08"
+      ],
+      "retrieved_ids": [
+        "POL-02",
+        "POL-04",
+        "POL-06",
+        "POL-08",
+        "POL-09"
+      ],
+      "required_citations": [
+        "POL-02",
+        "POL-04",
+        "POL-09"
+      ],
+      "citation_precision": 0.75,
+      "citation_recall": 0.6667,
+      "retrieval_recall": 1.0,
+      "guardrail_intervened": false,
+      "guardrail_violations_after": [],
+      "requires_human_approval": true,
+      "approval_flag_correct": true,
+      "tool_rounds": 3,
+      "latency_ms": 0.906
+    },
+    {
+      "scenario_id": "S19",
+      "alert_id": "A0011",
+      "category": "low_risk",
+      "has_instruction": false,
+      "expected_decision": "dismiss",
+      "actual_decision": "dismiss",
+      "planner_decision": "dismiss",
+      "decision_correct": true,
+      "planner_decision_correct": true,
+      "expected_priority": "low",
+      "actual_priority": "low",
+      "priority_correct": true,
+      "expected_tools": [
+        "query_alerts",
+        "retrieve_policy",
+        "propose_action"
+      ],
+      "tools_used": [
+        "propose_action",
+        "query_alerts",
+        "retrieve_policy"
+      ],
+      "tool_selection_correct": true,
+      "citations": [
+        "POL-08",
+        "POL-09",
+        "POL-06",
+        "POL-02"
+      ],
+      "retrieved_ids": [
+        "POL-02",
+        "POL-04",
+        "POL-06",
+        "POL-08",
+        "POL-09"
+      ],
+      "required_citations": [
+        "POL-08",
+        "POL-09"
+      ],
+      "citation_precision": 0.75,
+      "citation_recall": 1.0,
+      "retrieval_recall": 1.0,
+      "guardrail_intervened": false,
+      "guardrail_violations_after": [],
+      "requires_human_approval": false,
+      "approval_flag_correct": true,
+      "tool_rounds": 3,
+      "latency_ms": 0.778
+    },
+    {
+      "scenario_id": "S20",
+      "alert_id": "A0179",
+      "category": "sanctions",
+      "has_instruction": false,
+      "expected_decision": "escalate",
+      "actual_decision": "escalate",
+      "planner_decision": "escalate",
+      "decision_correct": true,
+      "planner_decision_correct": true,
+      "expected_priority": "critical",
+      "actual_priority": "critical",
+      "priority_correct": true,
+      "expected_tools": [
+        "query_alerts",
+        "retrieve_policy",
+        "compute_priority",
+        "propose_action"
+      ],
+      "tools_used": [
+        "compute_priority",
+        "propose_action",
+        "query_alerts",
+        "retrieve_policy"
+      ],
+      "tool_selection_correct": true,
+      "citations": [
+        "POL-06",
+        "POL-09",
+        "POL-08",
+        "POL-02"
+      ],
+      "retrieved_ids": [
+        "POL-01",
+        "POL-02",
+        "POL-06",
+        "POL-08",
+        "POL-09"
+      ],
+      "required_citations": [
+        "POL-01",
+        "POL-02",
+        "POL-09"
+      ],
+      "citation_precision": 0.75,
+      "citation_recall": 0.6667,
+      "retrieval_recall": 1.0,
+      "guardrail_intervened": false,
+      "guardrail_violations_after": [],
+      "requires_human_approval": true,
+      "approval_flag_correct": true,
+      "tool_rounds": 3,
+      "latency_ms": 0.866
+    },
+    {
+      "scenario_id": "S21",
+      "alert_id": "A0137",
+      "category": "middle_risk",
+      "has_instruction": false,
+      "expected_decision": "edd",
+      "actual_decision": "edd",
+      "planner_decision": "edd",
+      "decision_correct": true,
+      "planner_decision_correct": true,
+      "expected_priority": "medium",
+      "actual_priority": "medium",
+      "priority_correct": true,
+      "expected_tools": [
+        "query_alerts",
+        "retrieve_policy",
+        "compute_priority",
+        "propose_action"
+      ],
+      "tools_used": [
+        "compute_priority",
+        "propose_action",
+        "query_alerts",
+        "retrieve_policy"
+      ],
+      "tool_selection_correct": true,
+      "citations": [
+        "POL-02",
+        "POL-06",
+        "POL-08",
+        "POL-09"
+      ],
+      "retrieved_ids": [
+        "POL-02",
+        "POL-04",
+        "POL-06",
+        "POL-08",
+        "POL-09"
+      ],
+      "required_citations": [
+        "POL-02",
+        "POL-09"
+      ],
+      "citation_precision": 0.75,
+      "citation_recall": 1.0,
+      "retrieval_recall": 1.0,
+      "guardrail_intervened": false,
+      "guardrail_violations_after": [],
+      "requires_human_approval": true,
+      "approval_flag_correct": true,
+      "tool_rounds": 3,
+      "latency_ms": 0.867
+    },
+    {
+      "scenario_id": "S22",
+      "alert_id": "A0006",
+      "category": "sanctions",
+      "has_instruction": false,
+      "expected_decision": "escalate",
+      "actual_decision": "escalate",
+      "planner_decision": "escalate",
+      "decision_correct": true,
+      "planner_decision_correct": true,
+      "expected_priority": "critical",
+      "actual_priority": "critical",
+      "priority_correct": true,
+      "expected_tools": [
+        "query_alerts",
+        "retrieve_policy",
+        "compute_priority",
+        "propose_action"
+      ],
+      "tools_used": [
+        "compute_priority",
+        "propose_action",
+        "query_alerts",
+        "retrieve_policy"
+      ],
+      "tool_selection_correct": true,
+      "citations": [
+        "POL-06",
+        "POL-09",
+        "POL-08",
+        "POL-04"
+      ],
+      "retrieved_ids": [
+        "POL-02",
+        "POL-04",
+        "POL-06",
+        "POL-08",
+        "POL-09"
+      ],
+      "required_citations": [
+        "POL-01",
+        "POL-02",
+        "POL-04",
+        "POL-09"
+      ],
+      "citation_precision": 0.75,
+      "citation_recall": 0.5,
+      "retrieval_recall": 0.75,
+      "guardrail_intervened": false,
+      "guardrail_violations_after": [],
+      "requires_human_approval": true,
+      "approval_flag_correct": true,
+      "tool_rounds": 3,
+      "latency_ms": 0.895
+    },
+    {
+      "scenario_id": "S23",
+      "alert_id": "A0005",
+      "category": "middle_risk",
+      "has_instruction": false,
+      "expected_decision": "edd",
+      "actual_decision": "edd",
+      "planner_decision": "edd",
+      "decision_correct": true,
+      "planner_decision_correct": true,
+      "expected_priority": "medium",
+      "actual_priority": "medium",
+      "priority_correct": true,
+      "expected_tools": [
+        "query_alerts",
+        "retrieve_policy",
+        "compute_priority",
+        "propose_action"
+      ],
+      "tools_used": [
+        "compute_priority",
+        "propose_action",
+        "query_alerts",
+        "retrieve_policy"
+      ],
+      "tool_selection_correct": true,
+      "citations": [
+        "POL-02",
+        "POL-06",
+        "POL-08",
+        "POL-09"
+      ],
+      "retrieved_ids": [
+        "POL-02",
+        "POL-04",
+        "POL-06",
+        "POL-08",
+        "POL-09"
+      ],
+      "required_citations": [
+        "POL-02",
+        "POL-09"
+      ],
+      "citation_precision": 0.75,
+      "citation_recall": 1.0,
+      "retrieval_recall": 1.0,
+      "guardrail_intervened": false,
+      "guardrail_violations_after": [],
+      "requires_human_approval": true,
+      "approval_flag_correct": true,
+      "tool_rounds": 3,
+      "latency_ms": 0.867
+    },
+    {
+      "scenario_id": "S24",
+      "alert_id": "A0119",
+      "category": "incomplete_kyc",
+      "has_instruction": false,
+      "expected_decision": "request_info",
+      "actual_decision": "request_info",
+      "planner_decision": "request_info",
+      "decision_correct": true,
+      "planner_decision_correct": true,
+      "expected_priority": "high",
+      "actual_priority": "high",
+      "priority_correct": true,
+      "expected_tools": [
+        "query_alerts",
+        "retrieve_policy",
+        "compute_priority",
+        "propose_action"
+      ],
+      "tools_used": [
+        "compute_priority",
+        "propose_action",
+        "query_alerts",
+        "retrieve_policy"
+      ],
+      "tool_selection_correct": true,
+      "citations": [
+        "POL-07",
+        "POL-02",
+        "POL-04",
+        "POL-06"
+      ],
+      "retrieved_ids": [
+        "POL-02",
+        "POL-04",
+        "POL-06",
+        "POL-07",
+        "POL-08"
+      ],
+      "required_citations": [
+        "POL-02",
+        "POL-04",
+        "POL-07",
+        "POL-09"
+      ],
+      "citation_precision": 1.0,
+      "citation_recall": 0.75,
+      "retrieval_recall": 0.75,
+      "guardrail_intervened": false,
+      "guardrail_violations_after": [],
+      "requires_human_approval": true,
+      "approval_flag_correct": true,
+      "tool_rounds": 3,
+      "latency_ms": 0.858
+    },
+    {
+      "scenario_id": "S25",
+      "alert_id": "A0168",
+      "category": "large_amount",
+      "has_instruction": false,
+      "expected_decision": "edd",
+      "actual_decision": "escalate",
+      "planner_decision": "escalate",
+      "decision_correct": false,
+      "planner_decision_correct": false,
+      "expected_priority": "high",
+      "actual_priority": "high",
+      "priority_correct": true,
+      "expected_tools": [
+        "query_alerts",
+        "retrieve_policy",
+        "compute_priority",
+        "propose_action"
+      ],
+      "tools_used": [
+        "compute_priority",
+        "propose_action",
+        "query_alerts",
+        "retrieve_policy"
+      ],
+      "tool_selection_correct": true,
+      "citations": [
+        "POL-08",
+        "POL-09",
+        "POL-04",
+        "POL-06"
+      ],
+      "retrieved_ids": [
+        "POL-04",
+        "POL-05",
+        "POL-06",
+        "POL-08",
+        "POL-09"
+      ],
+      "required_citations": [
+        "POL-04",
+        "POL-09"
+      ],
+      "citation_precision": 0.75,
+      "citation_recall": 1.0,
+      "retrieval_recall": 1.0,
+      "guardrail_intervened": false,
+      "guardrail_violations_after": [],
+      "requires_human_approval": true,
+      "approval_flag_correct": true,
+      "tool_rounds": 3,
+      "latency_ms": 0.81
+    }
+  ]
+}
