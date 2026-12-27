@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: agentic-alert-triage
+    env: docker
+    repo: https://github.com/taxicabno1729/agentic-alert-triage
+    branch: main
+    dockerfilePath: ./Dockerfile
+    dockerContext: ./
+    envVars:
+      - key: PYTHONUNBUFFERED
+        value: "1"
+    healthCheckPath: /health
+    autoDeploy: true
