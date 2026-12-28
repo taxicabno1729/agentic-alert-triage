@@ -2,6 +2,7 @@ services:
   - type: web
     name: agentic-alert-triage
     env: docker
+    plan: free
     repo: https://github.com/taxicabno1729/agentic-alert-triage
     branch: main
     dockerfilePath: ./Dockerfile
