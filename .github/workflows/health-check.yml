@@ -1,0 +1,25 @@
+name: Health Check
+
+on:
+  schedule:
+    - cron: "17 4 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  health:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Re-run the triage evaluation on committed data (offline, deterministic)
+        run: python -m src.run_eval
+      - name: Run tests
+        run: pytest -q
