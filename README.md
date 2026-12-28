@@ -11,6 +11,13 @@ LLM. The evaluation measures the harness (tools, retrieval, citations,
 guardrails, latency) and the gap between a heuristic planner and the policy
 layer — not LLM reasoning quality.
 
+## Live demo
+
+- **Swagger UI:** https://agentic-alert-triage.onrender.com/docs
+- **Health:** https://agentic-alert-triage.onrender.com/health
+
+Try `POST /triage` with `{"alert_id": "A0001"}`. Hosted on Render's free plan; the service sleeps when idle (first load 30–60 s) and there is no root page — use `/docs`.
+
 ## Architecture
 
 ```
